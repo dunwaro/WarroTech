@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Todo List</title>
+  <link href="style.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <div class="container"></div>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="page">
+    <div class="header">
+      <h1>My <span>Todo</span> List</h1>
+      <p>Stay focused. Get things done.</p>
+    </div>
+    <div class="card">
+      <div class="input-row">
+        <input type="text" id="todo-input" placeholder="Add a new task..." />
+        <button id="add-btn">+</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+      </div>
+
+      <ul class="todo-list" id="todo-list"></ul>
+
+      <div class="footer-row">
+        <span class="count-text" id="count-text">0 tasks left</span>
+        <button class="clear-btn" id="clear-btn">Clear completed</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let todos = [];
+    let filter = 'all';
+
+    const input    = document.getElementById('todo-input');
+    const addBtn   = document.getElementById('add-btn');
+    const list     = document.getElementById('todo-list');
+    const countEl  = document.getElementById('count-text');
+    const clearBtn = document.getElementById('clear-btn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function addTodo() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      todos.push({ id: Date.now(), text: text, done: false });
+      input.value = '';
+      render();
+    }
+
+    addBtn.addEventListener('click', addTodo);
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') addTodo();
+    });
+
+    function toggleTodo(id) {
+      todos = todos.map(function(t) {
+        return t.id === id ? { id: t.id, text: t.text, done: !t.done } : t;
+      });
+      render();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(function(t) { return t.id !== id; });
+      render();
+    }
+
+    clearBtn.addEventListener('click', function() {
+      todos = todos.filter(function(t) { return !t.done; });
+      render();
+    });
+
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        render();
+      });
+    });
+
+    function render() {
+      let visible = todos;
+      if (filter === 'active') visible = todos.filter(function(t) { return !t.done; });
+      if (filter === 'done')   visible = todos.filter(function(t) { return t.done; });
+
+      if (visible.length === 0) {
+        list.innerHTML = '<div class="empty">No tasks here yet ✓</div>';
+      } else {
+        list.innerHTML = '';
+        visible.forEach(function(t) {
+          const li = document.createElement('li');
+          li.className = 'todo-item' + (t.done ? ' done' : '');
+
+          li.innerHTML =
+            '<input type="checkbox"' + (t.done ? ' checked' : '') + ' />' +
+            '<span class="todo-text">' + escapeHtml(t.text) + '</span>' +
+            '<button class="delete-btn" title="Delete">×</button>';
+
+          li.querySelector('input').addEventListener('change', function() {
+            toggleTodo(t.id);
+          });
+
+          li.querySelector('.delete-btn').addEventListener('click', function() {
+            deleteTodo(t.id);
+          });
+
+          list.appendChild(li);
+        });
+      }
+
+      const activeCount = todos.filter(function(t) { return !t.done; }).length;
+      countEl.textContent = activeCount + (activeCount === 1 ? ' task left' : ' tasks left');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('scroll', function() {
+      const sy = window.scrollY;
+      document.querySelector('.shape-1').style.transform = 'translateY(' + (sy * 0.3) + 'px)';
+      document.querySelector('.shape-2').style.transform = 'translateY(' + (sy * -0.2) + 'px)';
+      document.querySelector('.shape-3').style.transform = 'translateY(' + (sy * 0.15) + 'px)';
+    });
+
+    render();
+  </script>
+
+</body>
+</html>

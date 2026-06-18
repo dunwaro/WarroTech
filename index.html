@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarroTech - Power Appliances Kenya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #1D9E75;
+      --green-dark:  #0F6E56;
+      --green-light: #E1F5EE;
+      --bg:          #ffffff;
+      --bg-dark:     #2a2a2a;
+      --bg-card:     #2e2e2e;
+      --text:        #111111;
+      --muted:       #666666;
+      --border:      #e5e5e5;
+      --radius-sm:   8px;
+      --radius-md:   12px;
+      --radius-lg:   16px;
+      --radius-pill: 999px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: #1a1a1a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #cccccc;
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid #555;
+      background: transparent;
+      color: #ffffff;
+      transition: background 0.2s, border-color 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn:hover {
+      background: #333;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      background: var(--bg);
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #dddddd;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      padding: 12px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      transition: background 0.2s;
+    }
+
+    .hero-btn:hover { background: #f5f5f5; }
+
+    /* ─── TRUST BADGES ─── */
+    .trust-bar {
+      display: inline-flex;
+      gap: 32px;
+      margin-top: 40px;
+      padding: 14px 32px;
+      background: #1a1a1a;
+      border-radius: var(--radius-pill);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #cccccc;
+    }
+
+    .trust-icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section {
+      padding: 64px 48px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ─── WHY WARROTECH CARDS ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      color: #ffffff;
+    }
+
+    .why-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .why-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 13px;
+      color: #aaaaaa;
+      line-height: 1.5;
+    }
+
+    /* ─── SUPPLIERS ─── */
+    .suppliers-section {
+      background: var(--bg);
+    }
+
+    .supplier-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: #1a1a1a;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .pill:hover { background: #2a2a2a; }
+
+    .pill-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill-dot svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--green);
+    }
+
+    /* ─── ABOUT ─── */
+    .about-section {
+      background: var(--bg);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text .section-title {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: #1a1a1a;
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #aaaaaa;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 28px 48px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ─── MOBILE RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 48px 20px 40px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .trust-bar {
+        gap: 16px;
+        padding: 12px 20px;
+      }
+
+      section {
+        padding: 48px 20px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      footer {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav>
+    <div class="logo">Warro<span>Tech</span></div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Suppliers</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+
+    <div class="nav-buttons">
+      <button class="btn">Sign in</button>
+      <button class="btn btn-primary">Order now</button>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════ -->
+  <section class="hero">
+    <h1>
+      Power appliances,<br>
+      delivered across <span>Kenya</span>
+    </h1>
+
+    <p>
+      WarroTech connects you to top suppliers like Powermax and East Africa Cables.
+      Order quality electrical products from anywhere in Kenya.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="hero-btn btn-primary" style="color:#fff; border-color:var(--green); background:var(--green);">
+        Browse products
+      </button>
+      <button class="hero-btn">
+        View suppliers
+      </button>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="trust-bar">
+      <div class="trust-item">
+        <!-- Truck icon -->
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        Nationwide delivery
+      </div>
+      <div class="trust-item">
+        <!-- Phone icon -->
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1"/>
+        </svg>
+        M-Pesa payments
+      </div>
+      <div class="trust-item">
+        <!-- Shield icon -->
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6l-8-4z"/><polyline points="9 12 11 14 15 10"/>
+        </svg>
+        Verified suppliers
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       WHY WARROTECH
+  ═══════════════════════════════════════ -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">Why choose WarroTech?</h2>
+      <p class="section-sub">Everything you need for electrical and power appliances</p>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <div class="why-card-icon">🏪</div>
+        <h3>Top suppliers</h3>
+        <p>Partnered with Kenya's leading electrical brands</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-card-icon">📍</div>
+        <h3>All counties</h3>
+        <p>Delivery to all 47 counties across Kenya</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-card-icon">💳</div>
+        <h3>Easy payments</h3>
+        <p>Pay via M-Pesa, card or bank transfer</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-card-icon">🎧</div>
+        <h3>24/7 support</h3>
+        <p>WhatsApp and call support always available</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       SUPPLIERS
+  ═══════════════════════════════════════ -->
+  <section class="suppliers-section">
+    <div class="section-header">
+      <h2 class="section-title">Our suppliers</h2>
+      <p class="section-sub">Trusted brands you can order from directly</p>
+    </div>
+
+    <div class="supplier-pills">
+
+      <div class="pill">
+        <div class="pill-dot">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        Powermax
+      </div>
+
+      <div class="pill">
+        <div class="pill-dot">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        East Africa Cables
+      </div>
+
+      <div class="pill">
+        <div class="pill-dot">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        Davis &amp; Shirtliff
+      </div>
+
+      <div class="pill">
+        <div class="pill-dot">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        Schneider Electric
+      </div>
+
+      <div class="pill">
+        <div class="pill-dot">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        More coming
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════ -->
+  <section class="about-section">
+    <div class="about-grid">
+
+      <!-- Left: text -->
+      <div class="about-text">
+        <h2 class="section-title">About WarroTech</h2>
+        <p>
+          WarroTech is a Kenyan enterprise platform connecting businesses and
+          households to quality power appliance suppliers across the country.
+        </p>
+        <p>
+          From Nairobi to Mombasa, Kisumu to Eldoret — we make it easy to order
+          the electrical products you need, on time.
+        </p>
+      </div>
+
+      <!-- Right: stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">47</div>
+          <div class="stat-label">Counties served</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Supplier partners</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Products listed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Customer support</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer>
+    <p>© 2025 WarroTech Enterprise · Nairobi, Kenya</p>
+  </footer>
+
+</body>
+</html>
